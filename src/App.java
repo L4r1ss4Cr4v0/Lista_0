@@ -2,57 +2,68 @@ import java.util.Scanner;
 
 public class App {
 
-    public static void main(String[] args) throws Exception {
-        Scanner input = new Scanner(System.in);
+        static final String[] MESES = {
+        "Janeiro",
+        "Fevereiro",
+        "Março",
+        "Abril",
+        "Maio",
+        "Junho",
+        "Julho",
+        "Agosto",
+        "Setembro",
+        "Outubro",
+        "Novembro",
+        "Dezembro"
+    };
 
-
-        System.out.println("Gabarito: ");
-
-
-        char[] gabarito = new char[8];
-        String[] alunos = new String[10];
-        int[] notas = new int[10];
-
-
-        int countAprovados = 0;
-
-
-        for (int i = 0; i < gabarito.length; i++) {
-            char opcaoCorreta = input.nextLine().charAt(0);;
-            gabarito[i] = opcaoCorreta;
-        }
-
-
-        for (int i = 1; i <= alunos.length; i++) {
-            System.out.println("Número Aluno "+ i + ":");
-            String numero = input.nextLine();
-            alunos[i-1] = numero;
-           
-            int notaFinal = 0;
-           
-            for (int j = 1; j <= gabarito.length; j++) {
-                System.out.println("Questão "+ j + ":");
-                char resposta = input.nextLine().charAt(0);
-                if (resposta == gabarito[j-1]) {
-                    notaFinal++;
-                }
+    static int acharMes(String valor) {
+        for (int i = 0; i < MESES.length; i++) {
+            if (MESES[i].equals(valor)) {
+                return i;
             }
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) throws Exception {
+       Scanner input = new Scanner(System.in);
 
 
-            notas[i-1] = notaFinal;
+        float[] temperaturas = new float[12];
+
+
+        for (int i = 1; i <= MESES.length; i++) {
+            System.out.println(i + " - " + MESES[i-1] + ": ");
+            temperaturas[i-1] = input.nextFloat();
         }
 
 
-        for (int i = 0; i < alunos.length; i++) {
-            System.out.println(alunos[i] + " - " + notas[i]);
-            if (notas[i] >= 6) countAprovados++;
+        float maiorTemp = temperaturas[0];
+        float menorTemp = temperaturas[0];
+        String maiorMes = MESES[0];
+        String menorMes = MESES[0];
+
+
+        for (int i = 0; i < temperaturas.length; i++) {
+            if (maiorTemp < temperaturas[i]) {
+                maiorTemp = temperaturas[i];
+                maiorMes = MESES[i];
+            } else if (menorTemp > temperaturas[i]){
+                menorTemp = temperaturas[i];
+                menorMes = MESES[i];
+            }
         }
 
 
-        double resultado = countAprovados / 10.0;
-
-
-        System.out.println("Procentagem de Aprovados: " + resultado * 100 + "%");
+        System.out.format(
+            "Maior temperatura: %.1f (Mês %d - %s)%n",
+            maiorTemp,
+            acharMes(maiorMes) + 1,
+            maiorMes
+        );
+        System.out.format("Menor temperatura: %1.f (Mês %d - %s)", menorTemp, acharMes(menorMes) + 1, menorMes);
 
     }
 }
