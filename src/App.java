@@ -2,46 +2,64 @@ import java.util.Scanner;
 
 public class App {
 
-    static void mostrarResultado(int[] vetor) {
-        for (int i = 0; i < vetor.length; i++) 
-            if (vetor[i] != 0) {
-                System.out.format("Número %d na posição %d \n", vetor[i], i+1);
-            }{
-        }
-    }
+    static final String[] MESES = {
+        "Janeiro",
+        "Fevereiro",
+        "Março",
+        "Abril",
+        "Maio",
+        "Junho",
+        "Julho",
+        "Agosto",
+        "Setembro",
+        "Outubro",
+        "Novembro",
+        "Dezembro"
+    };
 
+    static void mostrarResultado(){
+
+    }
     public static void main(String[] args) throws Exception {
        Scanner input = new Scanner(System.in);
 
-       int[] pares = new int[6], impares = new int[6], todos = new int[6];
+        float[][] matriz = new float[12][4];
 
-       int somaPares = 0, countImpares = 0;
+        float totalAno = 0;
 
-       for (int j = 0; j < todos.length; j++) {
-
-            int digito = input.nextInt(); 
-
-           todos[j] = digito;
-
-           if (digito % 2 == 0){
-            pares[j] = digito;
-            somaPares += digito;
+        //Preencher matriz
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[0].length; j++) {
+                System.out.format("Mês %d | Semana %d \n", i+1, j+1);
+                matriz[i][j] = input.nextInt();
+                totalAno += matriz[i][j];
+            }
         }
-        else{
-            impares[j] = digito; 
-            countImpares++;
+        
+        System.out.println("--------------------");
+
+        // O total vendido em cada mes do ano, mostrando o nome do m ˆ es por extenso; ˆ
+        for (int i = 0; i < matriz.length; i++) {
+            float total = 0;
+            for (int j = 0; j < matriz[0].length; j++) {
+                total += matriz[i][j];
+            }
+            System.out.format("Mês %d - %s => R$ %.1f\n", i+1, MESES[i], total);
         }
-       }
 
-        System.out.println("RELATÓRIO");
+        System.out.println("--------------------");
 
-        System.out.println("Os números pares sâo: ");
-        mostrarResultado(pares);
-        System.out.println("Soma dos pares = " + somaPares);
+        // O total vendido em cada semana durante todo o ano;
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[0].length; j++) {
+                System.out.format("Mês %d | Semana %d => R$%.1f \n", i+1, j+1, matriz[i][j]);
+            }
+        }
 
-        System.out.println("Os números impares sâo: ");
-        mostrarResultado(impares);
-        System.out.println("Quantidade de ímpares = " + countImpares);
+        System.out.println("--------------------");
+
+        // O total vendido pela loja no ano.
+        System.out.println("Total vendido pela loja no ano: " + totalAno);
 
     }
 }
