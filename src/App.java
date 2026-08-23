@@ -1,58 +1,62 @@
 import java.util.Scanner;
 
 public class App {
+    
 
     public static void main(String[] args) throws Exception {
-        Scanner input = new Scanner(System.in);
-
-
-        System.out.println("Gabarito: ");
-
-
-        char[] gabarito = new char[8];
-        String[] alunos = new String[10];
-        int[] notas = new int[10];
-
-
-        int countAprovados = 0;
-
-
-        for (int i = 0; i < gabarito.length; i++) {
-            char opcaoCorreta = input.nextLine().charAt(0);;
-            gabarito[i] = opcaoCorreta;
+ Scanner input = new Scanner(System.in);
+       
+        float[] precos = new float[10];
+        int[] qnts = new int[10];
+       
+        for (int i = 0; i < precos.length; i++) {
+            System.out.format("Preço objeto %d\n", i+1);
+            precos[i] = input.nextFloat();
         }
 
 
-        for (int i = 1; i <= alunos.length; i++) {
-            System.out.println("Número Aluno "+ i + ":");
-            String numero = input.nextLine();
-            alunos[i-1] = numero;
+        int indiceMaisVendido = -1;
+        int maiorQuantidade = 0;
+       
+        for (int i = 0; i < qnts.length; i++) {
+            System.out.format("Quantidade objeto %d\n", i+1);
            
-            int notaFinal = 0;
-           
-            for (int j = 1; j <= gabarito.length; j++) {
-                System.out.println("Questão "+ j + ":");
-                char resposta = input.nextLine().charAt(0);
-                if (resposta == gabarito[j-1]) {
-                    notaFinal++;
-                }
-            }
+            int qnt = input.nextInt();
 
 
-            notas[i-1] = notaFinal;
+            if (maiorQuantidade < qnt){
+                maiorQuantidade = qnt;
+                indiceMaisVendido = i;
+            }  
+
+
+            qnts[i] = qnt;
         }
 
 
-        for (int i = 0; i < alunos.length; i++) {
-            System.out.println(alunos[i] + " - " + notas[i]);
-            if (notas[i] >= 6) countAprovados++;
+        float valorTotal = 0;
+
+
+        System.out.println("Quantidade - Preço unitário - Total");
+
+
+        for (int i = 0; i < qnts.length; i++) {
+            System.out.format("%d - %.1f - %.1f\n", qnts[i], precos[i], qnts[i]*precos[i]);
+
+
+            valorTotal += qnts[i] * precos[i];
         }
 
 
-        double resultado = countAprovados / 10.0;
+        System.out.println("Total Vendido: " + valorTotal);
 
 
-        System.out.println("Procentagem de Aprovados: " + resultado * 100 + "%");
+        double comissao = valorTotal * 0.05;
+
+
+        System.out.println("Comissão: " + comissao);
+       
+        System.out.format("Objeto mais vendido: R$ %.1f, posição %d no vetor", precos[indiceMaisVendido], indiceMaisVendido);
 
     }
 }
