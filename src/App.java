@@ -3,58 +3,46 @@ import java.util.Scanner;
 public class App {
 
     public static void main(String[] args) throws Exception {
-      Scanner input = new Scanner(System.in);
-        
-        System.out.println("Quantidade de elementos no vetor 1: ");
-        int n = input.nextInt();
-        
-        int[] x = new int[n];
-        
-        for(int i = 0; i < n; i++) {
-            int numero = input.nextInt();
-            x[i] = numero;
-        }
-        
-        System.out.println("Quantidade de elementos no vetor 2: ");
-        n = input.nextInt();
-        
-        int[] y = new int[n];
-        
-        for(int i = 0; i < n; i++) {
-            int numero = input.nextInt();
-            y[i] = numero;
-        }
-        
-        System.out.print("União dos vetores: ");
-        
-        int tamanho_max = x.length + y.length;
-        
-        int[] z = new int[tamanho_max];
-        
-        for(int i = 0; i < x.length; i++) {
-            z[i] = x[i];
-        }
-        
-        boolean jaEstaNoConjunto = false;
+         Scanner input = new Scanner(System.in);
 
-        for(int i = 0; i < y.length; i++) {
-            jaEstaNoConjunto = false;
-            for(int j = 0; j < z.length; j++) {
-                if (z[j] == y[i]) {
-                    jaEstaNoConjunto = true;
-                    break;
-                }
+
+        System.out.println("Idade: ");
+        int idade = input.nextInt();
+        int menorIdade = 0;
+        int maiorIdade = -1;
+        int countEspecifico = 0;
+       
+        while (idade > 0) {
+            input.nextLine();
+            System.out.println("Sexo: ");
+            String sexo = input.nextLine();
+            System.out.println("Cor dos Olhos: ");
+            String corOlhos = input.nextLine();
+            System.out.println("Cor dos Cabelos: ");
+            String corCabelo = input.nextLine();
+           
+            if (maiorIdade == -1) {
+                menorIdade = idade;
+                maiorIdade = idade;
+            } else if (maiorIdade < idade){
+                maiorIdade = idade;
+            } else if (menorIdade > idade){
+                menorIdade = idade;
             }
 
-            if (!jaEstaNoConjunto) z[i+x.length] = y[i];
 
-        }
-
-        for (int elemento : z) {
-            if (elemento != 0) {
-                System.out.print(elemento + " ");
+            if(sexo.equals("feminino") && idade >=18 && idade <=35 && corOlhos.equals("verde") && corCabelo.equals("loiro")){
+                countEspecifico++;
             }
-        }
 
+
+            System.out.println("Idade: ");
+            idade = input.nextInt();
+    }
+
+
+        System.out.println("Maior idade: " + (maiorIdade == -1 ? "Não tem" : maiorIdade));
+        System.out.println("Menor idade: " + (menorIdade == 0 ? "Não tem" : menorIdade));
+        System.out.println("Caso específico: " + countEspecifico);
     }
 }
